@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap');
+
+:root {
+  --bg: #0b0617;
+  --panel: linear-gradient(160deg, #1a0f2d 0%, #100924 58%, #090512 100%);
+  --line: #cf80ff;
+  --text: #ffffff;
+  --subtle: #d9b2ff;
+  --title: 'Orbitron', 'Segoe UI', sans-serif;
+  --body: 'Chakra Petch', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--title);
+  background:
+    radial-gradient(circle at 12% 12%, rgba(214, 124, 255, 0.32), transparent 32%),
+    radial-gradient(circle at 88% 88%, rgba(86, 214, 255, 0.2), transparent 30%),
+    linear-gradient(130deg, #07030f 0%, #120824 50%, #05020d 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(92, 255, 140, 0.08) 0,
+    rgba(92, 255, 140, 0.08) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  background-position: 0 0;
+  animation: scanlineFall 1.8s linear infinite;
+  opacity: 0.22;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255, 170, 255, 0.18) 0%, transparent 60%) 10% 20% /
+      34% 34% no-repeat,
+    radial-gradient(circle, rgba(112, 227, 255, 0.14) 0%, transparent 60%) 88% 76% /
+      30% 30% no-repeat;
+  filter: blur(24px);
+  animation: ambientDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambientDrift {
+  from {
+    transform: translate3d(-14px, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14px, -10px, 0) scale(1.06);
+  }
+}
+
+@keyframes scanlineFall {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}

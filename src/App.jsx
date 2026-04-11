@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import InfinityCube from './InfinityCube'
+import RadarChart from './RadarChart'
 import './App.css'
+import photoshopIcon from './assets/photoshop.svg'
+import illustratorIcon from './assets/illustrator.svg'
+import indesignIcon from './assets/indesign.svg'
+import afterEffectsIcon from './assets/after-effects.svg'
+import figmaIcon from './assets/figma.svg'
+import lightroomIcon from './assets/lightroom.svg'
+import canvaIcon from './assets/canva.svg'
+import wordIcon from './assets/word.svg'
+import excelIcon from './assets/excel.svg'
 
 const particleSpecs = [
   { id: 'particle-1', left: 4, top: 10, size: 13, glow: '2.8s', opacity: 0.44 },
@@ -16,21 +26,24 @@ const particleSpecs = [
 
 function App() {
   const skills = [
-    'Branding',
-    'Packaging',
-    'Diseno editorial',
-    'Ilustracion vectorial',
-    'UI para redes',
-    'Motion graphics'
+    { name: 'Branding', level: 95 },
+    { name: 'Packaging', level: 90 },
+    { name: 'Diseño editorial', level: 88 },
+    { name: 'Ilustración vectorial', level: 92 },
+    { name: 'UI para redes', level: 85 },
+    { name: 'Motion graphics', level: 80 }
   ]
 
   const tools = [
-    'Photoshop',
-    'Illustrator',
-    'InDesign',
-    'After Effects',
-    'Figma',
-    'Lightroom'
+    { name: 'Photoshop', icon: photoshopIcon, level: 95 },
+    { name: 'Illustrator', icon: illustratorIcon, level: 90 },
+    { name: 'InDesign', icon: indesignIcon, level: 85 },
+    { name: 'After Effects', icon: afterEffectsIcon, level: 80 },
+    { name: 'Figma', icon: figmaIcon, level: 92 },
+    { name: 'Lightroom', icon: lightroomIcon, level: 88 },
+    { name: 'Canva', icon: canvaIcon, level: 87 },
+    { name: 'Word', icon: wordIcon, level: 75 },
+    { name: 'Excel', icon: excelIcon, level: 70 }
   ]
 
   const projects = [
@@ -240,8 +253,24 @@ function App() {
             >
               Educacion
             </button>
-            <button type="button">Proyectos</button>
-            <button type="button">Contacto</button>
+            <button type="button" onClick={() => {
+              const element = document.getElementById('proyectos');
+              if (element) {
+                const offset = element.getBoundingClientRect().top + window.scrollY - 100;
+                window.scrollTo({ top: offset, behavior: 'smooth' });
+              }
+            }}>
+              Proyectos
+            </button>
+            <button type="button" onClick={() => {
+              const element = document.getElementById('contacto');
+              if (element) {
+                const offset = element.getBoundingClientRect().top + window.scrollY - 100;
+                window.scrollTo({ top: offset, behavior: 'smooth' });
+              }
+            }}>
+              Contacto
+            </button>
           </nav>
         </header>
 
@@ -274,18 +303,8 @@ function App() {
         <section className="grid middle-grid reveal-block reveal-3">
           <div className="panel">
             <h2 className="type-item">Habilidades</h2>
-            <div className="chip-list">
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="chip type-item"
-                  onPointerEnter={updatePointerTarget}
-                  onPointerMove={updatePointerTarget}
-                  onPointerLeave={releasePointerTarget}
-                >
-                  {skill}
-                </span>
-              ))}
+            <div className="radar-chart-wrapper">
+              <RadarChart skills={skills} size={300} />
             </div>
           </div>
 
@@ -293,13 +312,19 @@ function App() {
             <h2 className="type-item">Software</h2>
             <div className="tool-grid">
               {tools.map((tool) => (
-                <span key={tool} className="type-item">{tool}</span>
+                <div key={tool.name} className="tool-item">
+                  <img src={tool.icon} alt={tool.name} title={tool.name} className="tool-icon" />
+                  <div className="tool-level-bar">
+                    <div className="tool-level-fill" style={{ width: `${tool.level}%` }}></div>
+                  </div>
+                  <span className="tool-level-text">{tool.level}%</span>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="panel projects reveal-block reveal-4">
+        <section id="proyectos" className="panel projects reveal-block reveal-4">
           <h2 className="type-item">Proyectos destacados</h2>
           <div className="project-grid">
             {projects.map((project) => (
@@ -317,7 +342,7 @@ function App() {
           </div>
         </section>
 
-        <footer className="panel contact reveal-block reveal-5">
+        <footer id="contacto" className="panel contact reveal-block reveal-5">
           <h2 className="type-item">Contacto</h2>
           <div className="contact-links">
             <a href="mailto:cristhian.design@email.com" className="type-item">cristhian.design@email.com</a>

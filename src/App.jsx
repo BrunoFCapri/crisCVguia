@@ -26,57 +26,55 @@ const particleSpecs = [
 
 function App() {
   const skills = [
-    { name: 'Branding', level: 95 },
-    { name: 'Packaging', level: 90 },
-    { name: 'Diseño editorial', level: 88 },
-    { name: 'Ilustración vectorial', level: 92 },
-    { name: 'UI para redes', level: 85 },
-    { name: 'Motion graphics', level: 80 }
+    { name: 'Puntual', level: 100 },
+    { name: 'Organizado', level: 71 },
+    { name: 'Adaptabilidad', level: 75 },
+    { name: 'Honesto', level: 90 },
+    { name: 'Trabajo en equipo', level: 78 }
   ]
 
   const tools = [
-    { name: 'Photoshop', icon: photoshopIcon, level: 95 },
-    { name: 'Illustrator', icon: illustratorIcon, level: 90 },
-    { name: 'InDesign', icon: indesignIcon, level: 85 },
-    { name: 'After Effects', icon: afterEffectsIcon, level: 80 },
-    { name: 'Figma', icon: figmaIcon, level: 92 },
-    { name: 'Lightroom', icon: lightroomIcon, level: 88 },
+    { name: 'Photoshop', icon: photoshopIcon, level: 60 },
+    { name: 'Illustrator', icon: illustratorIcon, level: 91 },
+    { name: 'InDesign', icon: indesignIcon, level: 50 },
+    { name: 'After Effects', icon: afterEffectsIcon, level: 60 },
+    { name: 'Figma', icon: figmaIcon, level: 90 },
+    { name: 'Lightroom', icon: lightroomIcon, level: 45 },
     { name: 'Canva', icon: canvaIcon, level: 87 },
-    { name: 'Word', icon: wordIcon, level: 75 },
-    { name: 'Excel', icon: excelIcon, level: 70 }
+    { name: 'Word', icon: wordIcon, level: 82 },
+    { name: 'Excel', icon: excelIcon, level: 73 }
   ]
 
   const projects = [
     {
-      title: 'Identidad para Cafe Aurora',
+      title: 'Proyecto V-Nych',
       description:
-        'Sistema visual completo: logotipo, carta de color y aplicaciones para packaging.'
-    },
-    {
-      title: 'Campana social Neon Nights',
-      description:
-        'Piezas para Instagram y reels con enfoque en retencion visual y conversion.'
-    },
-    {
-      title: 'Portada EP Astroline',
-      description: 'Direccion de arte y composicion 3D con estilo retrofuturista.'
+        'Pagina web y otros componentes en proceso (UI y UX designer: BrunoFCapri).'
     }
+  ]
+
+  const personalData = [
+    'Nombre: Cristhian Stefano Macahuachi Rojas',
+    'Edad: 21 anos',
+    'Direccion: JR. Francisco Bolognesi 109'
+  ]
+
+  const hobbies = [
+    'Dibujar: Diseno de personajes y objetos',
+    'Capoeira: Pasatiempo deportivo'
   ]
 
   const cvSections = {
     experiencia: [
-      '$ role: Senior Graphic Designer',
-      '$ years: 2020 - 2026',
-      '$ clients: 45+ marcas creativas',
-      '$ focus: branding, social ads, art direction',
-      '$ workflow: concept > sketch > execution > delivery'
+      '$ empresa: Vodafone - CallCenter',
+      '$ puesto: Atencion al cliente'
     ],
     educacion: [
-      '$ degree: Diseno Grafico Profesional',
-      '$ institute: Escuela Creativa Lima',
-      '$ specialization: Identidad visual y UI',
-      '$ certifications: Adobe + Motion Basics',
-      '$ status: actualizacion continua cada ano'
+      '$ instituto: ICPNA - Lima, Peru',
+      '$ carrera: Ingles - Basico, (2019 - 2021)',
+      ' ',
+      '$ instituto: Cibertec - Lima, Peru',
+      '$ carrera: Diseno Grafico (2024 - Actual)'
     ]
   }
 
@@ -274,9 +272,33 @@ function App() {
           </nav>
         </header>
 
-        <section className="grid top-grid reveal-block reveal-2">
+        <section className="grid extra-grid reveal-block reveal-2">
+          <div className="panel info-panel">
+            <h2 className="type-item">Datos personales</h2>
+            <ul className="info-list">
+              {personalData.map((item) => (
+                <li key={item} className="type-item">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="panel info-panel">
+            <h2 className="type-item">Aficiones</h2>
+            <ul className="info-list">
+              {hobbies.map((item) => (
+                <li key={item} className="type-item">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="grid top-grid reveal-block reveal-3">
           <div className="panel about">
-            <h2 className="type-item">Sobre mi</h2>
+            <h2 className="type-item">Perfil laboral</h2>
             <p className="type-item">
               Disenador grafico enfocado en crear identidades modernas y piezas de alto
               impacto. Transformo ideas en conceptos visuales claros para marcas,
@@ -300,9 +322,9 @@ function App() {
           </div>
         </section>
 
-        <section className="grid middle-grid reveal-block reveal-3">
+        <section className="grid middle-grid reveal-block reveal-4">
           <div className="panel">
-            <h2 className="type-item">Habilidades</h2>
+            <h2 className="type-item">Soft skills</h2>
             <div className="radar-chart-wrapper">
               <RadarChart skills={skills} size={300} />
             </div>
@@ -324,7 +346,7 @@ function App() {
           </div>
         </section>
 
-        <section id="proyectos" className="panel projects reveal-block reveal-4">
+        <section id="proyectos" className="panel projects reveal-block reveal-5">
           <h2 className="type-item">Proyectos destacados</h2>
           <div className="project-grid">
             {projects.map((project) => (
@@ -342,21 +364,18 @@ function App() {
           </div>
         </section>
 
-        <footer id="contacto" className="panel contact reveal-block reveal-5">
+        <footer id="contacto" className="panel contact reveal-block reveal-6">
           <h2 className="type-item">Contacto</h2>
           <div className="contact-links">
-            <a href="mailto:cristhian.design@email.com" className="type-item">cristhian.design@email.com</a>
-            <a href="https://www.behance.net" target="_blank" rel="noreferrer" className="type-item">
-              Behance
+            <a href="mailto:cristhian241004maca@gmail.com" className="type-item">
+              cristhian241004maca@gmail.com
             </a>
-            <a href="https://www.instagram.com" target="_blank" rel="noreferrer" className="type-item">
-              Instagram
-            </a>
+            <a href="tel:+51959876394" className="type-item">+51 959876394</a>
           </div>
         </footer>
       </article>
 
-      <p className="footnote reveal-block reveal-6 type-item">
+      <p className="footnote reveal-block reveal-7 type-item">
         Tip: cambia los textos y enlaces para personalizar el CV antes de publicarlo en
         Vercel.
       </p>
